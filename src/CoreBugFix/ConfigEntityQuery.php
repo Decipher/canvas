@@ -63,7 +63,8 @@ final class ConfigEntityQuery extends Query {
     $this->initializePager();
 
     if ($this->range) {
-      $result = array_slice($result, $this->range['start'], $this->range['length'], TRUE);
+      $length = $this->range['length'] === NULL ? NULL : (int) $this->range['length'];
+      $result = array_slice($result, (int) $this->range['start'], $length, TRUE);
     }
     if ($this->count) {
       return count($result);
